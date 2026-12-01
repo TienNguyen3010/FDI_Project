@@ -981,7 +981,7 @@ export default function CustomersPage() {
                         <button
                           type="button"
                           onClick={() => toggleSort(col)}
-                          title={`Sắp xếp theo ${head}`}
+                          title="Sắp xếp theo " + head
                           className="inline-flex items-center gap-1 rounded-sm hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
                           {head}
