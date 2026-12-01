@@ -168,7 +168,7 @@ function Delta({ current, previous }: { current?: number | null; previous?: numb
 }
 
 /** Smart view (scope) — mirror LeadManagementShell §A/§B nhưng dùng DỮ LIỆU THẬT.
- *  `customers` KHÔNG có cột owner (đã verify trên DB), nên KHÔNG làm tab
+ *  \`customers\` KHÔNG có cột owner (đã verify trên DB), nên KHÔNG làm tab
  *  "của tôi / tất cả" (sẽ là số bịa). Thay bằng view theo project + ticket. */
 const SMART_VIEWS = [
   { key: 'all', label: 'Tất cả khách hàng', hasProject: '', minOpenTickets: 0 },
@@ -198,9 +198,12 @@ function KpiCard({ label, value, icon: Icon, tone, loading, delta, active, onCli
       disabled={!interactive}
       aria-pressed={active}
       title={interactive ? `${label} — bấm để lọc` : label}
-      className={`rounded-card border text-left transition-all ${`
-        interactive ? 'cursor-pointer hover:-translate-y-px' : 'cursor-default'
-      } ${active ? 'border-[var(--primary)] ring-2 ring-[var(--primary)]/30' : 'border-[var(--border)]'} bg-[var(--surface)]`}
+      className={
+        "rounded-card border text-left transition-all " +
+        (interactive ? "cursor-pointer hover:-translate-y-px" : "cursor-default") +
+        " " + (active ? "border-[var(--primary)] ring-2 ring-[var(--primary)]/30" : "border-[var(--border)]") +
+        " bg-[var(--surface)]"
+      }
     >
       <CardContent className="flex items-start justify-between gap-3 p-5">
         <div className="min-w-0">
@@ -242,9 +245,9 @@ const ACTIVITY_TYPE_LABELS: Record<string, string> = {
 }
 
 /**
- * Lựa chọn UI giữ đúng nhãn tiếng Việt yêu cầu; `message` và `demo` KHÔNG có
- * trong lookup `activity_types` của 013 (chỉ call/email/meeting/note/task/other)
- * → khi ghi map về note/other, giữ lại lựa chọn gốc ở `metadata.ui_type`
+ * Lựa chọn UI giữ đúng nhãn tiếng Việt yêu cầu; \`message\` và \`demo\` KHÔNG có
+ * trong lookup \`activity_types\` của 013 (chỉ call/email/meeting/note/task/other)
+ * → khi ghi map về note/other, giữ lại lựa chọn gốc ở \`metadata.ui_type\`
  * (giống section Next Action của form Thêm KH).
  */
 const ACTIVITY_TYPE_OPTIONS = [
@@ -256,7 +259,7 @@ const ACTIVITY_TYPE_OPTIONS = [
   { value: 'task', label: 'Công việc', uiType: null },
 ] as const
 
-/** `activity_type` gửi cho DB: message → note, demo → other (đúng lookup 013). */
+/** \`activity_type\` gửi cho DB: message → note, demo → other (đúng lookup 013). */
 function dbActivityType(uiType: string): string {
   if (uiType === 'message') return 'note'
   if (uiType === 'demo') return 'other'
@@ -329,7 +332,7 @@ function describeActivityError(payload: unknown, status: number): string {
   return `Lỗi máy chủ (${status}).`
 }
 
-/** API trả `data` là mảng hoặc `{ items }` — chuẩn hoá về mảng. */
+/** API trả \`data\` là mảng hoặc \`{ items }\` — chuẩn hoá về mảng. */
 function normalizeActivities(payload: unknown): Activity[] {
   if (Array.isArray(payload)) return payload as Activity[]
   if (payload && typeof payload === 'object') {
@@ -604,7 +607,7 @@ export default function CustomersPage() {
   const [hasProject, setHasProject] = useState('')
   /** Smart view (scope) — mirror Lead §B. Đọc từ ?view= để back/refresh giữ lại. */
   const [smartView, setSmartView] = useState<SmartViewKey>('all')
-  /** P1-9: sort bằng click header. `-` = giảm dần. */
+  /** P1-9: sort bằng click header. \`-\` = giảm dần. */
   const [sortRaw, setSortRaw] = useState('-created_at')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
